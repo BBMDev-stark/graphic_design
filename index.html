@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lộ Trình Học Photoshop Từ 0 Đến Pro – Kiếm Thu Nhập 2026</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f7f5f0; color: #1a1a1a; line-height: 1.7; }
+
+  /* HEADER */
+  .hero { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); color: #fff; padding: 56px 32px 48px; text-align: center; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(99,77,221,0.18) 0%, transparent 70%); }
+  .hero-badge { display: inline-block; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); border-radius: 100px; font-size: 13px; padding: 5px 16px; margin-bottom: 18px; letter-spacing: 0.04em; color: #ccc; position: relative; }
+  .hero h1 { font-size: clamp(26px, 5vw, 42px); font-weight: 800; line-height: 1.2; margin-bottom: 14px; position: relative; }
+  .hero h1 span { color: #a78bfa; }
+  .hero p { font-size: 16px; color: #bbb; max-width: 640px; margin: 0 auto 28px; position: relative; }
+  .hero-stats { display: flex; justify-content: center; gap: 32px; flex-wrap: wrap; position: relative; }
+  .stat { text-align: center; }
+  .stat strong { display: block; font-size: 26px; font-weight: 800; color: #fff; }
+  .stat span { font-size: 12px; color: #999; text-transform: uppercase; letter-spacing: 0.06em; }
+
+  /* LAYOUT */
+  .container { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+  .section { padding: 48px 0 0; }
+
+  /* SECTION TITLE */
+  .section-title { font-size: 22px; font-weight: 800; color: #1a1a2e; margin-bottom: 6px; display: flex; align-items: center; gap: 10px; }
+  .section-title::after { content: ''; flex: 1; height: 2px; background: linear-gradient(90deg, #e8e4f8, transparent); }
+  .section-sub { font-size: 14px; color: #666; margin-bottom: 28px; }
+
+  /* OVERVIEW CARDS */
+  .overview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 32px; }
+  .ov-card { background: #fff; border-radius: 14px; border: 1.5px solid #e8e4f8; padding: 18px 16px; }
+  .ov-card .icon { font-size: 26px; margin-bottom: 10px; }
+  .ov-card h3 { font-size: 14px; font-weight: 700; color: #3c3489; margin-bottom: 6px; }
+  .ov-card p { font-size: 13px; color: #555; line-height: 1.6; }
+
+  /* ROADMAP TIMELINE */
+  .timeline { position: relative; padding-left: 0; }
+  .phase { margin-bottom: 36px; }
+  .phase-header { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 18px; }
+  .phase-num { min-width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 900; color: #fff; flex-shrink: 0; }
+  .phase-meta { flex: 1; }
+  .phase-meta h2 { font-size: 19px; font-weight: 800; color: #1a1a2e; line-height: 1.3; }
+  .phase-meta .phase-time { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 100px; padding: 2px 12px; margin-top: 4px; }
+  .phase-goal { background: #f9f7ff; border-left: 3px solid #7f77dd; border-radius: 0 10px 10px 0; padding: 10px 14px; font-size: 13.5px; color: #444; margin-bottom: 18px; }
+  .phase-goal strong { color: #534ab7; }
+
+  /* TOPICS */
+  .topic { background: #fff; border-radius: 14px; border: 1px solid #ede9fb; margin-bottom: 16px; overflow: hidden; }
+  .topic-header { padding: 14px 18px; font-size: 15px; font-weight: 700; color: #1a1a2e; border-bottom: 1px solid #f0ecfb; display: flex; align-items: center; gap: 8px; background: #faf9ff; }
+  .topic-header .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .lessons { padding: 4px 0 8px; }
+  .lesson { padding: 12px 18px 12px 24px; border-bottom: 1px solid #f5f3fc; }
+  .lesson:last-child { border-bottom: none; }
+  .lesson-title { font-size: 14px; font-weight: 700; color: #3c3489; margin-bottom: 4px; }
+  .lesson-content { font-size: 13px; color: #555; margin-bottom: 8px; line-height: 1.6; }
+  .lesson-links { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .btn-link { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; padding: 4px 11px; border-radius: 100px; text-decoration: none; transition: opacity 0.15s; }
+  .btn-link:hover { opacity: 0.8; }
+  .btn-yt { background: #ffe5e5; color: #c0392b; }
+  .btn-doc { background: #e5f0ff; color: #1a6bc4; }
+  .btn-web { background: #e8f9f0; color: #0a7c4b; }
+  .exercise { background: #fffbe6; border-radius: 8px; border: 1px dashed #f0c040; padding: 9px 13px; font-size: 13px; color: #5c4800; }
+  .exercise strong { color: #8a6a00; }
+
+  /* TIPS BOX */
+  .tip-box { background: linear-gradient(135deg, #faf9ff, #f3f0fd); border: 1px solid #ddd8f8; border-radius: 14px; padding: 18px 20px; margin: 24px 0; }
+  .tip-box h4 { font-size: 14px; font-weight: 700; color: #534ab7; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+  .tip-list { list-style: none; padding: 0; }
+  .tip-list li { font-size: 13px; color: #444; padding: 4px 0 4px 18px; position: relative; }
+  .tip-list li::before { content: '→'; position: absolute; left: 0; color: #7f77dd; font-weight: 700; }
+
+  /* EARN SECTION */
+  .earn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 24px; }
+  .earn-card { background: #fff; border-radius: 14px; border: 1.5px solid #e8e4f8; padding: 18px 16px; }
+  .earn-card .earn-icon { font-size: 24px; margin-bottom: 10px; }
+  .earn-card h3 { font-size: 14px; font-weight: 700; color: #1a1a2e; margin-bottom: 6px; }
+  .earn-card p { font-size: 13px; color: #555; line-height: 1.6; }
+  .earn-card .price { font-size: 16px; font-weight: 800; color: #0a7c4b; margin-top: 8px; }
+
+  /* PORTFOLIO */
+  .portfolio-steps { display: flex; gap: 0; flex-wrap: wrap; }
+  .ps { flex: 1; min-width: 140px; text-align: center; padding: 16px 10px; position: relative; }
+  .ps:not(:last-child)::after { content: '→'; position: absolute; right: -8px; top: 50%; transform: translateY(-50%); font-size: 18px; color: #bbb; }
+  .ps-num { width: 36px; height: 36px; border-radius: 50%; background: #ede9fb; color: #534ab7; font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center; margin: 0 auto 8px; }
+  .ps-text { font-size: 12.5px; color: #444; font-weight: 600; }
+
+  /* FOOTER */
+  .footer { background: #1a1a2e; color: #aaa; text-align: center; padding: 32px 20px; margin-top: 60px; font-size: 13px; }
+  .footer strong { color: #fff; }
+
+  /* COLORS PER PHASE */
+  .p1 { background: linear-gradient(135deg, #534ab7, #7f77dd); }
+  .p2 { background: linear-gradient(135deg, #0f6e56, #1d9e75); }
+  .p3 { background: linear-gradient(135deg, #c0392b, #e74c3c); }
+  .p4 { background: linear-gradient(135deg, #ba7517, #ef9f27); }
+  .p5 { background: linear-gradient(135deg, #185fa5, #378add); }
+  .p6 { background: linear-gradient(135deg, #27500a, #639922); }
+
+  .t1 { color: #534ab7; } .d1 { background: #8888; }
+  .badge-1 { background: #ede9fb; color: #534ab7; }
+  .badge-2 { background: #d6f4ea; color: #0f6e56; }
+  .badge-3 { background: #fde9e8; color: #993c1d; }
+  .badge-4 { background: #faeeda; color: #854f0b; }
+  .badge-5 { background: #e6f1fb; color: #185fa5; }
+  .badge-6 { background: #eaf3de; color: #3b6d11; }
+  .dot-1 { background: #7f77dd; } .dot-2 { background: #1d9e75; } .dot-3 { background: #e74c3c; } .dot-4 { background: #ef9f27; } .dot-5 { background: #378add; } .dot-6 { background: #639922; }
+
+  .shortcut-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 8px; margin-top: 12px; }
+  .sc { background: #fff; border: 1px solid #ede9fb; border-radius: 8px; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; }
+  .sc-key { font-family: monospace; font-size: 12px; background: #f0ecfb; color: #534ab7; padding: 2px 8px; border-radius: 5px; font-weight: 700; }
+  .sc-name { font-size: 12px; color: #555; }
+
+  @media(max-width: 600px) {
+    .hero { padding: 36px 16px 32px; }
+    .hero-stats { gap: 18px; }
+    .phase-header { flex-direction: column; gap: 10px; }
+    .ps:not(:last-child)::after { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">✦ Lộ trình 2026 · Cập nhật mới nhất · Dành cho người mới bắt đầu</div>
+  <h1>Học <span>Photoshop</span> Từ 0 Đến Pro<br>Kiếm Thu Nhập Thực Tế 3–6 Tháng</h1>
+  <p>Lộ trình thực chiến – thực hành ngay – có link YouTube tiếng Việt – bài tập sau mỗi bài – portfolio sẵn sàng nhận job</p>
+  <div class="hero-stats">
+    <div class="stat"><strong>6</strong><span>Giai đoạn</span></div>
+    <div class="stat"><strong>5–7h</strong><span>Học/tuần</span></div>
+    <div class="stat"><strong>3–6</strong><span>Tháng đến job</span></div>
+    <div class="stat"><strong>5–15tr</strong><span>Thu nhập ban đầu</span></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- OVERVIEW -->
+  <div class="section">
+    <div class="section-title">Tổng quan lộ trình</div>
+    <div class="section-sub">Chuẩn bị trước khi bắt đầu – chỉ cần những thứ này thôi!</div>
+    <div class="overview-grid">
+      <div class="ov-card">
+        <div class="icon">💻</div>
+        <h3>Phần mềm</h3>
+        <p>Adobe Photoshop (trial 30 ngày) hoặc <strong>Photopea.com</strong> – miễn phí 100%, giao diện giống Photoshop tới 99%</p>
+      </div>
+      <div class="ov-card">
+        <div class="icon">📁</div>
+        <h3>File bài tập</h3>
+        <p>Tải miễn phí tại <strong>blogdaytinhoc.com</strong> – có Google Drive đính kèm mỗi bài học, ảnh mẫu + PSD gốc</p>
+      </div>
+      <div class="ov-card">
+        <div class="icon">🎯</div>
+        <h3>Mục tiêu cuối</h3>
+        <p>Nhận job <strong>banner, poster, edit ảnh sản phẩm</strong> qua VLance, Fiverr, Facebook Group. Thu nhập 5–15 triệu/tháng</p>
+      </div>
+      <div class="ov-card">
+        <div class="icon">📅</div>
+        <h3>Thời gian</h3>
+        <p>Học <strong>1–2 giờ/ngày</strong>, 5–7 giờ/tuần. Sau giai đoạn 3 (tháng 2) đã có thể nhận job nhỏ đầu tiên</p>
+      </div>
+    </div>
+
+    <div class="tip-box">
+      <h4>⚡ Lời khuyên vàng trước khi bắt đầu</h4>
+      <ul class="tip-list">
+        <li>Đừng xem video không làm bài tập – não bạn sẽ nghĩ bạn đã học xong nhưng tay chưa nhớ gì cả</li>
+        <li>Sau mỗi bài, tắt video và tự làm lại từ đầu – đây là cách học nhanh nhất</li>
+        <li>Tham gia ngay group Facebook <em>"Thiết kế đồ họa Việt Nam"</em> để đăng bài tập nhận feedback thực</li>
+        <li>Lưu tất cả bài làm vào 1 folder – sau 3 tháng đó chính là portfolio của bạn</li>
+        <li>Học phím tắt từ ngày đầu – đây là thứ phân biệt người mới và người pro nhất</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- PHÍM TẮT THIẾT YẾU -->
+  <div class="section">
+    <div class="section-title">Phím tắt thiết yếu – học thuộc ngay tuần đầu</div>
+    <div class="section-sub">Không cần nhớ hết, nhưng 15 phím này sẽ tiết kiệm cho bạn hàng giờ mỗi tuần</div>
+    <div class="shortcut-grid">
+      <div class="sc"><span class="sc-name">Hoàn tác</span><span class="sc-key">Ctrl+Z</span></div>
+      <div class="sc"><span class="sc-name">Nhân bản layer</span><span class="sc-key">Ctrl+J</span></div>
+      <div class="sc"><span class="sc-name">Transform (biến đổi)</span><span class="sc-key">Ctrl+T</span></div>
+      <div class="sc"><span class="sc-name">Merge layer</span><span class="sc-key">Ctrl+E</span></div>
+      <div class="sc"><span class="sc-name">Lưu file</span><span class="sc-key">Ctrl+S</span></div>
+      <div class="sc"><span class="sc-name">Save for Web</span><span class="sc-key">Ctrl+Alt+Shift+S</span></div>
+      <div class="sc"><span class="sc-name">Di chuyển canvas</span><span class="sc-key">Space+kéo</span></div>
+      <div class="sc"><span class="sc-name">Zoom vào</span><span class="sc-key">Ctrl++</span></div>
+      <div class="sc"><span class="sc-name">Zoom ra</span><span class="sc-key">Ctrl+-</span></div>
+      <div class="sc"><span class="sc-name">Chọn tất cả</span><span class="sc-key">Ctrl+A</span></div>
+      <div class="sc"><span class="sc-name">Bỏ chọn</span><span class="sc-key">Ctrl+D</span></div>
+      <div class="sc"><span class="sc-name">Đảo chọn</span><span class="sc-key">Ctrl+Shift+I</span></div>
+      <div class="sc"><span class="sc-name">Flatten image</span><span class="sc-key">Ctrl+Shift+E</span></div>
+      <div class="sc"><span class="sc-name">Mở Levels</span><span class="sc-key">Ctrl+L</span></div>
+      <div class="sc"><span class="sc-name">Mở Curves</span><span class="sc-key">Ctrl+M</span></div>
+    </div>
+  </div>
+
+  <!-- ROADMAP -->
+  <div class="section">
+    <div class="section-title">Lộ trình 6 giai đoạn chi tiết</div>
+    <div class="section-sub">Theo thứ tự từ đầu đến cuối – không nhảy cóc – mỗi giai đoạn xây lên từ giai đoạn trước</div>
+
+    <div class="timeline">
+
+      <!-- PHASE 1 -->
+      <div class="phase">
+        <div class="phase-header">
+          <div class="phase-num p1">1</div>
+          <div class="phase-meta">
+            <h2>Giai đoạn 1 – Làm Quen Giao Diện & Công Cụ Cơ Bản</h2>
+            <span class="phase-time badge-1">Tuần 1–2 · ~10–14 giờ</span>
+          </div>
+        </div>
+        <div class="phase-goal">
+          <strong>Mục tiêu:</strong> Hết sợ giao diện Photoshop, di chuyển thuần thục, biết tạo file, import ảnh, dùng công cụ chọn vùng và export ra JPG/PNG. Bạn sẽ ghép được ảnh đơn giản đầu tiên.
+        </div>
+
+        <div class="topic">
+          <div class="topic-header"><div class="dot dot-1"></div>Chủ đề 1 · Giao diện, Workspace & Phím tắt cơ bản</div>
+          <div class="lessons">
+            <div class="lesson">
+              <div class="lesson-title">Bài 1.1 – Khám phá giao diện Photoshop</div>
+              <div class="lesson-content">Nhận diện từng khu vực: Toolbar (thanh công cụ trái), Panel Layer (phải), Options Bar (trên cùng), Menu Bar. Tạo file mới đúng kích thước (pixel vs cm), mở ảnh có sẵn, dùng zoom/pan. Phân biệt rõ Canvas vs Artboard.</div>
+              <div class="lesson-links">
+                <a class="btn-link btn-yt" href="https://www.youtube.com/watch?v=HuNwQNFr1DA" target="_blank">▶ Design AZ – Bài 1: Làm chủ giao diện (tiếng Việt, rõ nét)</a>
+                <a class="btn-link btn-yt" href="https://www.youtube.com/watch?v=Us0PzrRhx8k" target="_blank">▶ DN Graphics – PS 2026 từ A–Z (Full course mới nhất)</a>
+              </div>
+              <div class="exercise"><strong>Bài tập:</strong> Tạo 3 file mới với 3 kích thước khác nhau: 1920×1080px (màn hình), 1080×1080px (Instagram), A4 300dpi (in ấn). Mở 3 ảnh bất kỳ từ máy, kéo vào từng file, zoom in/out thuần thục.</div>
+            </div>
+            <div class="lesson">
+              <div class="lesson-title">Bài 1.2 – Lưu file đúng cách: PSD, JPG, PNG, Export</div>
+              <div class="lesson-content">Sự khác biệt giữa Save (PSD – giữ layer), Export As (JPG/PNG – gửi cho khách). Khi nào dùng JPG (ảnh không cần nền trong), khi nào PNG (cần nền trong suốt). Dùng Save for Web để tối ưu dung lượng.</div>
+              <div class="lesson-links">
+                <a class="btn-link btn-doc" href="https://blogdaytinhoc.com/giao-trinh-hoc-photoshop-tu-co-ban-toi-nang-cao-276" target="_blank">📖 Blogdaytinhoc – Giáo trình + file bài tập Drive</a>
+                <a class="btn-link btn-web" href="https://colorme.vn/blog/lo-trinh-hoc-photoshop-tu-can-ban-toi-nang-cao-54679.54679" target="_blank">🌐 ColorME – Lộ trình chi tiết tham khảo</a>
+              </div>
+              <div class="exercise"><strong>Bài tập:</strong> Mở 1 ảnh bất kỳ, chỉnh sáng bằng Brightness/Contrast, Save as PSD (bản gốc có layer), rồi Export ra JPG và PNG. So sánh dung lượng 3 file.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic">
+          <div class="topic-header"><div class="dot dot-1"></div>Chủ đề 2 · Công cụ Selection – "Vũ khí" số 1 của Photoshop</div>
+          <div class="lessons">
+            <div class="lesson">
+              <div class="lesson-title">Bài 1.3 – Selection Tools: Lasso, Quick Selection, Magic Wand</div>
+              <div class="lesson-content">Rectangular & Elliptical Marquee (chọn vùng vuông/tròn). Lasso Tool (chọn tự do). Quick Selection + Magic Wand (chọn tự động theo màu). Feather để làm mềm viền. Phím tắt: Shift để thêm vùng, Alt để bớt vùng chọn.</div>
+              <div class="lesson-links">
+                <a class="btn-link btn-yt" href="https://www.youtube.com/playlist?list=PL0R0n_rxMjbAgaB2vjGumxdaC3xKfvFM5" target="_blank">▶ Tự học đồ hoạ – Playlist PS cơ bản (bài đầu tiên)</a>
+              </div>
+              <div class="exercise"><strong>Bài tập:</strong> Dùng Quick Selection chọn người trong 1 ảnh chân dung, xóa nền gốc, đặt người đó lên 1 ảnh nền khác. Đây chính là "ghép ảnh" cơ bản nhất!</div>
+            </div>
+            <div class="lesson">
+              <div class="lesson-title">Bài 1.4 – Crop Tool & Move Tool</div>
+              <div class="lesson-content">Crop tự do, Crop theo tỷ lệ chuẩn (1:1, 16:9, 4:5). Content-Aware Crop (mở rộng ảnh thông minh bằng AI). Move Tool để di chuyển, căn giữa layer. Perspective Crop để sửa ảnh bị nghiêng.</div>
+              <div class="lesson-links">
+                <a class="btn-link btn-yt" href="https://www.youtube.com/watch?v=Us0PzrRhx8k" target="_blank">▶ DN Graphics – PS 2026 A-Z (phần Crop/Move)</a>
+              </div>
+              <div class="exercise"><strong>Bài tập:</strong> Lấy 3 ảnh phong cảnh/sản phẩm bất kỳ, crop đúng kích thước 1080×1080px, 1080×1920px (Story), 1200×628px (Facebook post). Export ra PNG sạch.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHASE 2 -->
+      <div class="phase">
+        <div class="phase-header">
+          <div class="phase-num p2">2</div>
+          <div class="phase-meta">
+            <h2>Giai đoạn 2 – Layer & Chỉnh Sửa Ảnh Cơ Bản</h2>
+            <span class="phase-time badge-2">Tuần 3–4 · ~10–14 giờ</span>
+          </div>
+        </div>
+        <div class="phase-goal">
+          <strong>Mục tiêu:</strong> Làm chủ Layer – "linh hồn" của Photoshop. Biết chỉnh màu sắc, sáng tối, xóa vết, làm mịn da. Sau giai đoạn này bạn có thể edit ảnh sản phẩm đơn giản cho các shop online.
+        </div>
+
+        <div class="topic">
+          <div class="topic-header"><div class="dot dot-2"></div>Chủ đề 1 · Layer, Mask & Adjustment – Bộ ba quyền năng</div>
+          <div class="lessons">
+            <div class="lesson">
+              <div class="lesson-title">Bài 2.1 – Layer từ A đến Z</div>
+              <div class="lesson-content">Tạo/xóa/đổi tên layer. Group layer (gom nhóm). Opacity & Fill. Blending Mode (Multiply, Screen, Overlay – cách hoạt động và khi nào dùng). Lock layer. Smart Object (không mất chất lượng khi co phóng).</div>
+              <div class="lesson-links">
+                <a class="btn-link btn-yt" href="https://www.youtube.com/@hoangphucphoto" target="_blank">▶ Hoàng Phúc Photo – PS cấp tốc (Video Layer chi tiết)</a>
+                <a class="btn-link btn-yt" href="https://www.youtube.com/playlist?list=PL6G5alza0BdTJjX8L8fbybAq2zpl3Xb6t" target="_blank">▶ Thùy Uyên Training – Xử lý hình ảnh (giọng chậm, dễ theo)</a>
+              </div>
+              <div class="exercise"><strong>Bài tập:</strong> Tạo file có ít nhất 5 layer: 1 ảnh nền, 1 text, 1 shape, 1 ảnh sản phẩm, 1 Adjustment Layer. Thử thay đổi Blending Mode của từng layer và quan sát sự thay đổi.</div>
+            </div>
+            <div class="lesson">
+              <div class="lesson-title">Bài 2.2 – Adjustment Layer: Chỉnh màu như chuyên gia</div>
+              <div class="lesson-content">Brightness/Contrast, Levels, Curves (chỉnh sáng/tối chuyên nghiệp nhất). Hue/Saturation (thay màu vật thể). Color Balance, Vibrance. Ưu điểm Adjustment Layer: chỉnh không phá hủy ảnh gốc (non-destructive).</div>
+              <div class="lesson-links">
+                <a class="btn-link btn-yt" href="https://www.youtube.com/playlist?list=PL6G5alza0BdTJjX8L8fbybAq2zpl3Xb6t" target="_blank">▶ Thùy Uyên Training – Blend & chỉnh màu</a>
+              </div>
+              <div class="exercise"><strong>Bài tập:</strong> Lấy 1 ảnh chân dung, dùng Curves tăng độ sáng vùng sáng giữ tối vùng tối, rồi dùng Hue/Saturation đổi màu áo sang màu khác. Save PSD giữ layer.</div>
+            </div>
+            <div class="lesson">
+              <div class="lesson-title">Bài 2.3 – Layer Mask & Clipping Mask</div>
+              <div class="lesson-content">Layer Mask: ẩn/hiện vùng ảnh bằng cọ đen/trắng (cách ghép ảnh không cứng nhắc). Clipping Mask: clip layer trên vào shape/text bên dưới (chữ có hiệu ứng ảnh bên trong). Refine Edge cơ bản để chọn tóc/lông.</div>
+              <div class="lesson-links">
+                <a class="btn-link btn-yt" href="https://www.youtube.com/@hoangphucphoto" target="_blank">▶ Hoàng Phúc Photo – Mask chi tiết</a>
+                <a class="btn-link btn-doc" href="https://blogdaytinhoc.com/giao-trinh-hoc-photoshop-tu-co-ban-toi-nang-cao-276" target="_blank">📖 Blogdaytinhoc – File bài tập Mask miễn phí</a>
+              </div>
+              <div class="exercise"><strong>Bài tập:</strong> Chụp/tải ảnh người có nền phức tạp (tóc bay, cây cối), dùng Quick Selection + Refine Edge + Layer Mask để tách nền. Đặt lên nền trắng, nền mờ, nền màu gradient.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic">
+          <div class="topic-header"><div class="dot dot-2"></div>Chủ đề 2 · Brush, Clone Stamp & Healing – Xóa vết như ma thuật</div>
+          <div class="lessons">
+            <div class="lesson">
+              <div class="lesson-title">Bài 2.4 – Healing Brush, Spot Healing & Clone Stamp</div>
+              <div class="lesson-content">Spot Healing Brush: xóa mụn/vết bẩn 1 click. Healing Brush: lấy mẫu da lành, tô lên vùng cần sửa. Clone Stamp: nhân bản vùng ảnh chính xác. Patch Tool: xóa vật thể lớn hơn. Content-Aware Fill (PS 2026): xóa vật thể bằng AI.</div>
+              <div class="lesson-links">
+                <a class="btn-link btn-yt" href="https://www.youtube.com/playlist?list=PL0R0n_rxMjbAgaB2vjGumxdaC3xKfvFM5" target="_blank">▶ Tự học đồ hoạ – Healing & Clone Stamp</a>
+                <a class="btn-link btn-doc" href="https://blogdaytinhoc.com/giao-trinh-hoc-photoshop-tu-co-ban-toi-nang-cao-276" target="_blank">📖 Blogdaytinhoc – File ảnh bài tập Healing</a>
+              </div>
+              <div class="exercise"><strong>Bài tập:</strong> (1) Xóa toàn bộ mụn/vết bẩn trên 1 ảnh chân dung. (2) Dùng Clone Stamp xóa 1 biển hiệu/logo trong ảnh đường phố. (3) Dùng Content-Aware Fill xóa 1 người trong ảnh chụp đông người.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHASE 3 -->
+      <div class="phase">
+        <div class="phase-header">
+          <div class="phase-num p3">3</div>
+          <div class="phase-meta">
+            <h2>Giai đoạn 3 – Thiết Kế Đồ Họa Thực Tế: Poster & Social Media</h2>
+            <span class="phase-time badge-3">Tuần 5–8 · ~20–28 giờ · Bắt đầu nhận job nhỏ!</span>
+          </div>
+        </div>
+        <div class="phase-goal">
+          <strong>Mục tiêu:</strong> Tạo được poster, banner, social media post đẹp từ đầu. Sau giai đoạn này bạn đã có thể nhận job thiết kế banner Facebook/Instagram 200–500k/job đầu tiên.
+        </div>
+
+        <div class="topic">
+          <div class="topic-header"><div class="dot dot-3"></div>Chủ đề 1 · Text, Shape & Layer Style</div>
+          <div class="lessons">
+            <div class="lesson">
+              <div class="lesson-title">Bài 3.1 – Typography & Text Effects</div>
+              <div class="lesson-content">Character Panel và Paragraph Panel. Font chữ đẹp cho thiết kế Việt (nguồn tải miễn phí). Text Warp (bẻ chữ cong). Tạo text trên đường path. Khoảng cách dòng (Leading), khoảng cách chữ (Tracking). Chọn cặp font hài hòa (display + body).</div>
+              <div class="lesson-links">
+                <a class="btn-link btn-yt" href="https://www.youtube.com/watch?v=a-svsaq6Opw" target="_blank">▶ Design AZ – Thiết kế banner & poster thực tế</a>
+                <a class="btn-link btn-yt" href="https://www.youtube.com/watch?v=NBr0b-SNYg0" target="_blank">▶ Vũ Xuân Cường – Tự học PS 2026 đầy đủ (2 tiếng)</a>
+              </div>
+              <div class="exercise"><strong>Bài tập:</strong> Thiết kế 3 kiểu heading với cùng nội dung "SALE 50%" nhưng 3 phong cách khác nhau: minimalist, bold/mạnh mẽ, và elegant/sang trọng. Thử ít nhất 3 cặp font.</div>
+            </div>
+            <div class="lesson">
+              <div class="lesson-title">Bài 3.2 – Layer Style: Drop Shadow, Glow, Bevel & Gradient Overlay</div>
+              <div class="lesson-content">Double-click layer để vào Layer Style. Drop Shadow tạo bóng đổ thực. Outer/Inner Glow. Bevel & Emboss (hiệu ứng nổi 3D). Gradient Overlay. Stroke (viền). Sao chép style sang layer khác. Lưu Style để dùng lại.</div>
+              <div class="lesson-links">
+                <a class="btn-link btn-yt" href="https://www.youtube.com/watch?v=a-svsaq6Opw" target="_blank">▶ Design AZ – Layer Style thực chiến</a>
+              </div>
+              <div class="exercise"><strong>Bài tập:</strong> Tạo 1 button quảng cáo (CTA) đẹp: nền gradient, text màu trắng có drop shadow, viền 2px vàng, outer glow nhẹ. Kích thước 400×80px.</div>
+            </div>
+            <div class="lesson">
+              <div class="lesson-title">Bài 3.3 – Shape Tool & Pen Tool cơ bản</div>
+              <div class="lesson-content">Rectangle, Ellipse, Polygon, Line, Custom Shape Tool. Vector vs Pixel mode. Pen Tool: vẽ đường cong tự do (quan trọng cho việc tách nền phức tạp sau này). Chuyển Path thành Selection. Tạo frame/khung trang trí bằng shape.</div>
+              <div class="lesson-links">
+                <a class="btn-link btn-yt" href="https://www.youtube.com/watch?v=NBr0b-SNYg0" target="_blank">▶ Vũ Xuân Cường – Shape & Pen Tool</a>
+                <a class="btn-link btn-doc" href="https://blogdaytinhoc.com/giao-trinh-hoc-photoshop-tu-co-ban-toi-nang-cao-276" target="_blank">📖 Blogdaytinhoc – Bài tập Pen Tool Drive</a>
+              </div>
+              <div class="exercise"><strong>Bài tập:</strong> Tạo 1 logo đơn giản chỉ dùng Shape Tool: hình tròn + text + icon. Không dùng ảnh. Export SVG và PNG.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic">
+          <div class="topic-header"><div class="dot dot-3"></div>Chủ đề 2 · Bố cục, Màu sắc & Thiết kế Poster/Banner thực chiến</div>
+          <div class="lessons">
+            <div class="lesson">
+              <div class="lesson-title">Bài 3.4 – Quy tắc bố cục & Phối màu chuyên nghiệp</div>
+              <div class="lesson-content">Rule of Thirds (lưới 3×3). Visual Hierarchy: tiêu đề → phụ đề → body → CTA. White space (khoảng trắng). RGB (màn hình) vs CMYK (in ấn). Bánh xe màu: monochromatic, complementary, triadic. Palette màu xu hướng 2026. Công cụ lấy màu: Adobe Color, Coolors.co.</div>
+              <div class="lesson-links">
+                <a class="btn-link btn-web" href="https://colorme.vn/blog/lo-trinh-hoc-photoshop-tu-can-ban-toi-nang-cao-54679.54679" target="_blank">🌐 ColorME – Bắt trend thiết kế 2026</a>
+              </div>
+              <div class="exercise"><strong>Bài tập:</strong> Phân tích 3 poster thiết kế đẹp bạn thích (có thể tìm trên Pinterest): xác định Grid, màu chủ đạo, hierarchy. Sau đó tạo 1 moodboard 5 màu cho 1 thương hiệu giả định.</div>
+            </div>
+            <div class="lesson">
+              <div class="lesson-title">Bài 3.5 – PROJECT: Thiết kế 5 Social Media Post hoàn chỉnh</div>
+              <div class="lesson-content">Áp dụng tất cả kỹ năng đã học: ảnh sản phẩm + nền + text + shape + style. Kích thước chuẩn: Feed 1080×1080px, Story 1080×1920px, Cover Facebook 820×312px. Consistent style trong cả bộ (cùng màu, cùng font, cùng phong cách).</div>
+              <div class="lesson-links">
+                <a class="btn-link btn-yt" href="https://www.youtube.com/watch?v=a-svsaq6Opw" target="_blank">▶ Design AZ – Poster thực chiến từ đầu đến cuối</a>
+              </div>
+              <div class="exercise"><strong>Bài tập (PROJECT LỚN):</strong> Thiết kế bộ 5 post Social Media cho 1 thương hiệu giả định (quán café, tiệm nail, shop quần áo…). 1 ảnh Feed, 1 Story, 1 Cover, 1 Reels thumbnail, 1 Banner quảng cáo. ĐĂNG lên group để nhận feedback!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHASE 4 -->
+      <div class="phase">
+        <div class="phase-header">
+          <div class="phase-num p4">4</div>
+          <div class="phase-meta">
+            <h2>Giai đoạn 4 – Nâng Cao: Retouching & Compositing</h2>
+            <span class="phase-time badge-4">Tuần 9–12 · ~20–28 giờ</span>
+          </div>
+        </div>
+        <div class="phase-goal">
+          <strong>Mục tiêu:</strong> Làm ảnh đẹp như studio chuyên nghiệp. Retouch da mịn, chỉnh màu theo phong cách, ghép ảnh phức tạp (compositing) thuyết phục người xem.
+        </div>
+
+        <div class="topic">
+          <div class="topic-header"><div class="dot dot-4"></div>Chủ đề 1 · Retouching chuyên sâu</div>
+          <div class="lessons">
+            <div class="lesson">
+              <div class="lesson-title">Bài 4.1 – Frequency Separation: Làm mịn da giữ texture</div>
+              <div class="lesson-content">Kỹ thuật tách layer Màu sắc (Low Frequency) và Texture (High Frequency). Làm mịn màu da trên layer Low mà không xóa lỗ chân lông. Đây là kỹ thuật retouching tiêu chuẩn trong ngành quảng cáo – khách hàng luôn hài lòng.</div>
+              <div class="lesson-links">
+                <a class="btn-link btn-yt" href="https://www.youtube.com/playlist?list=PL6G5alza0BdTJjX8L8fbybAq2zpl3Xb6t" target="_blank">▶ Thùy Uyên Training – Video Retouch da chuyên nghiệp</a>
+              </div>
+              <div class="exercise"><strong>Bài tập:</strong> Retouch 1 ảnh chân dung: xóa mụn, Frequency Separation để làm mịn da, Dodge & Burn để tạo chiều sâu khuôn mặt. Trước/sau cạnh nhau.</div>
+            </div>
+            <div class="lesson">
+              <div class="lesson-title">Bài 4.2 – Color Grading: Tạo phong cách màu riêng</div>
+              <div class="lesson-content">Camera Raw Filter trong Photoshop (giống Lightroom). Curves theo kênh màu R/G/B riêng lẻ. Color Lookup (LUT) – áp dụng style phim điện ảnh 1 click. Selective Color. Tạo và lưu Action để áp 1 màu cho nhiều ảnh.</div>
+              <div class="lesson-links">
+                <a class="btn-link btn-yt" href="https://www.youtube.com/@hoangphucphoto" target="_blank">▶ Hoàng Phúc Photo – Color Grading tiếng Việt</a>
+              </div>
+              <div class="exercise"><strong>Bài tập:</strong> Tạo 3 phong cách màu khác nhau cho cùng 1 ảnh: Film Vintage (warm/fade), Moody Dark (cool/low-key), và Clean Bright (high-key). Lưu thành Action để dùng lại.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic">
+          <div class="topic-header"><div class="dot dot-4"></div>Chủ đề 2 · Compositing – Ghép ảnh "không thể phân biệt"</div>
+          <div class="lessons">
+            <div class="lesson">
+              <div class="lesson-title">Bài 4.3 – Advanced Selection: Tóc, Lông, Khói, Kính</div>
+              <div class="lesson-content">Select and Mask workspace (Photoshop 2026). Refine Edge Brush để giữ tóc/lông thú. Subject Select bằng AI. Decontaminate Colors xử lý viền màu thừa (color fringe). Chọn vật thể trong suốt (kính, nước).</div>
+              <div class="lesson-links">
+                <a class="btn-link btn-yt" href="https://www.youtube.com/@creatnprocess" target="_blank">▶ creatnprocess – Hiệu ứng compositing nghệ thuật</a>
+                <a class="btn-link btn-doc" href="https://blogdaytinhoc.com/giao-trinh-hoc-photoshop-tu-co-ban-toi-nang-cao-276" target="_blank">📖 Blogdaytinhoc – Folder bài tập Pen Tool + Mask nâng cao</a>
+              </div>
+              <div class="exercise"><strong>Bài tập:</strong> Tách 1 ảnh người mẫu nền phức tạp (tóc bay). Tách 1 sản phẩm có phản chiếu. Đặt lên 3 nền khác nhau sao cho thuyết phục (ánh sáng hợp lý).</div>
+            </div>
+            <div class="lesson">
+              <div class="lesson-title">Bài 4.4 – PROJECT: Compositing quảng cáo hoàn chỉnh</div>
+              <div class="lesson-content">Kết hợp 4–6 ảnh chụp khác nhau thành 1 ảnh quảng cáo liền mạch. Match ánh sáng (lighting): Shadows/Highlights đồng nhất. Match màu sắc giữa các layer. Thêm hiệu ứng: ánh sáng thể tích, sương mù, tia sáng.</div>
+              <div class="lesson-links">
+                <a class="btn-link btn-yt" href="https://www.youtube.com/@creatnprocess" target="_blank">▶ creatnprocess – Tutorial compositing chi tiết</a>
+              </div>
+              <div class="exercise"><strong>Bài tập (PROJECT LỚN):</strong> Ghép 4–6 ảnh thành 1 poster quảng cáo: người mẫu + sản phẩm + background fantasy/studio + ánh sáng + text. Kích thước A3 300dpi – đủ chất lượng để in thật.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHASE 5 -->
+      <div class="phase">
+        <div class="phase-header">
+          <div class="phase-num p5">5</div>
+          <div class="phase-meta">
+            <h2>Giai đoạn 5 – Pro: Tự Động Hóa & Dự Án Thực Chiến</h2>
+            <span class="phase-time badge-5">Tháng 4–5 · ~20–28 giờ</span>
+          </div>
+        </div>
+        <div class="phase-goal">
+          <strong>Mục tiêu:</strong> Làm việc nhanh gấp 10 lần bằng Actions & Batch. Sử dụng AI tools trong PS 2026. Hoàn thiện portfolio chuyên nghiệp sẵn sàng gửi cho khách hàng.
+        </div>
+
+        <div class="topic">
+          <div class="topic-header"><div class="dot dot-5"></div>Chủ đề 1 · Actions, Batch Processing & AI Tools</div>
+          <div class="lessons">
+            <div class="lesson">
+              <div class="lesson-title">Bài 5.1 – Actions & Batch: Xử lý 100 ảnh trong 5 phút</div>
+              <div class="lesson-content">Tạo Action: ghi lại chuỗi thao tác (resize + màu + watermark + export). Batch Processing: áp Action cho toàn bộ folder ảnh. Droplet: kéo thả file vào để tự động xử lý. Image Processor Script. Ứng dụng thực tế: resize hàng loạt ảnh sản phẩm Shopee.</div>
+              <div class="lesson-links">
+                <a class="btn-link btn-yt" href="https://www.youtube.com/@designaz" target="_blank">▶ Design AZ – Tìm "actions batch" (hơn 1300 video)</a>
+                <a class="btn-link btn-doc" href="https://blogdaytinhoc.com/giao-trinh-hoc-photoshop-tu-co-ban-toi-nang-cao-276" target="_blank">📖 Blogdaytinhoc – Bài tập tự động hóa</a>
+              </div>
+              <div class="exercise"><strong>Bài tập:</strong> Tạo 1 Action: resize ảnh → thêm watermark logo → export JPG 85% quality → lưu vào folder riêng. Chạy Batch cho 20 ảnh cùng lúc và đo thời gian tiết kiệm.</div>
+            </div>
+            <div class="lesson">
+              <div class="lesson-title">Bài 5.2 – AI Tools trong Photoshop 2026: Generative Fill & Neural Filters</div>
+              <div class="lesson-content">Generative Fill: tạo nội dung mới bằng text prompt (mở rộng ảnh, thêm vật thể, xóa thứ bằng AI). Generative Expand: mở rộng canvas thông minh. Neural Filters: Skin Smoothing, Style Transfer, Colorize. Remove Background AI. Đây là điểm cạnh tranh lớn năm 2026.</div>
+              <div class="lesson-links">
+                <a class="btn-link btn-yt" href="https://www.youtube.com/watch?v=Us0PzrRhx8k" target="_blank">▶ DN Graphics – AI Tools trong PS 2026</a>
+              </div>
+              <div class="exercise"><strong>Bài tập:</strong> (1) Dùng Generative Fill mở rộng 1 ảnh phong cảnh. (2) Xóa người/vật thể bằng AI. (3) Dùng Neural Filter Style Transfer để tạo ảnh nghệ thuật từ ảnh thường. So sánh kết quả AI vs làm tay.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic">
+          <div class="topic-header"><div class="dot dot-5"></div>Chủ đề 2 · Portfolio Projects – 3 project hoàn chỉnh</div>
+          <div class="lessons">
+            <div class="lesson">
+              <div class="lesson-title">Bài 5.3 – PROJECT 1: Bộ Social Media cho Thương Hiệu</div>
+              <div class="lesson-content">10 post social media consistent cho 1 thương hiệu giả định (logo giả, sản phẩm giả). Feed Post ×4, Story ×2, Cover ×1, Banner quảng cáo ×2, Thumbnail Reels ×1. Phong cách đồng nhất (same color palette, font system, grid).</div>
+              <div class="exercise"><strong>Bài tập:</strong> Hoàn thành 10 post cho thương hiệu bạn tự sáng tác. Trình bày như 1 case study: Brief → Moodboard → Final Design. Đây là item portfolio đầu tiên!</div>
+            </div>
+            <div class="lesson">
+              <div class="lesson-title">Bài 5.4 – PROJECT 2 & 3: Poster sự kiện + Bộ ảnh sản phẩm</div>
+              <div class="lesson-content">Project 2: Poster sự kiện âm nhạc/festival A2 300dpi – phải đủ chất lượng in thật. Project 3: Bộ 5 ảnh sản phẩm (chụp điện thoại + retouch + background): ảnh chính (trắng), lifestyle, cận chi tiết, infographic tính năng, banner promo. Đây là job phổ biến nhất Shopee/Lazada.</div>
+              <div class="lesson-links">
+                <a class="btn-link btn-yt" href="https://www.youtube.com/watch?v=a-svsaq6Opw" target="_blank">▶ Design AZ – Poster sự kiện từ đầu</a>
+              </div>
+              <div class="exercise"><strong>Bài tập:</strong> Chụp 1 sản phẩm thật xung quanh nhà (chai dầu gội, hộp bánh, điện thoại…), retouch và tạo đủ bộ 5 ảnh như mô tả. Đây là portfolio "có thể dùng ngay" để đi làm.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHASE 6 -->
+      <div class="phase">
+        <div class="phase-header">
+          <div class="phase-num p6">6</div>
+          <div class="phase-meta">
+            <h2>Giai đoạn 6 – Kiếm Thu Nhập Thực Tế</h2>
+            <span class="phase-time badge-6">Tháng 5–6 trở đi · Ongoing</span>
+          </div>
+        </div>
+        <div class="phase-goal">
+          <strong>Mục tiêu:</strong> Biến kỹ năng thành tiền. Mục tiêu thực tế: <strong>5–15 triệu/tháng</strong> trong 6 tháng đầu bằng freelance banner, poster, edit ảnh sản phẩm.
+        </div>
+
+        <div class="earn-grid">
+          <div class="earn-card">
+            <div class="earn-icon">🇻🇳</div>
+            <h3>Freelance nội địa</h3>
+            <p>VLance.vn, Group Facebook "Freelance Designer VN", "Việc làm thiết kế đồ họa". Banner 1080×1080px, poster A4, edit ảnh shop online.</p>
+            <div class="price">200k–1tr/job • 5–10tr/tháng</div>
+          </div>
+          <div class="earn-card">
+            <div class="earn-icon">🌍</div>
+            <h3>Fiverr & Upwork</h3>
+            <p>Gig: "Social Media Post Design", "Product Photo Editing", "Banner Design". Bắt đầu với giá thấp để lấy review 5 sao đầu tiên.</p>
+            <div class="price">$5–$50/job • Tiềm năng lớn</div>
+          </div>
+          <div class="earn-card">
+            <div class="earn-icon">🛍️</div>
+            <h3>Edit ảnh Shopee/Lazada</h3>
+            <p>Nhu cầu cực lớn, việc đều. Gói chụp + retouch 10 ảnh sản phẩm. Tiếp cận: nhắn trực tiếp shop có ảnh xấu trên Shopee.</p>
+            <div class="price">500k–2tr/bộ 10 ảnh</div>
+          </div>
+          <div class="earn-card">
+            <div class="earn-icon">📦</div>
+            <h3>Bán template thụ động</h3>
+            <p>Thiết kế template Photoshop/Canva (resume, poster, menu nhà hàng) bán trên Etsy hoặc Facebook Group.</p>
+            <div class="price">Thu nhập thụ động · Scale tốt</div>
+          </div>
+          <div class="earn-card">
+            <div class="earn-icon">💼</div>
+            <h3>Remote Job Designer</h3>
+            <p>Pickdi, ITviec, TopCV, "High Paid Jobs Remote" (Hoàng Phúc Photo hướng dẫn). Junior Designer 8–15 triệu/tháng.</p>
+            <div class="price">8–15tr/tháng part-time</div>
+          </div>
+        </div>
+
+        <div class="topic">
+          <div class="topic-header"><div class="dot dot-6"></div>Cách xây Portfolio & Định giá</div>
+          <div class="lessons">
+            <div class="lesson">
+              <div class="lesson-title">Xây Portfolio trên Behance & Instagram</div>
+              <div class="lesson-content">Behance.net: tạo case study đẹp (Brief → Process → Final). Instagram @yourdesignvn: đăng đều đặn 3–4 lần/tuần. Chỉ đăng 10–15 project TỐT NHẤT. Viết caption giải thích quá trình sáng tác để thể hiện chuyên môn.</div>
+              <div class="exercise"><strong>Bài tập:</strong> Tạo tài khoản Behance, upload 3 project tốt nhất với đầy đủ mockup, màu sắc và giải thích ý tưởng. Gửi link cho ít nhất 5 người nhận phản hồi.</div>
+            </div>
+            <div class="lesson">
+              <div class="lesson-title">Định giá & Tăng giá theo thời gian</div>
+              <div class="lesson-content">Tháng 1–2: giá thấp 200–500k/banner để lấy review & portfolio. Tháng 3–4: tăng 700k–1.5tr khi có 5+ review tốt. Sau 6 tháng: 1.5–3tr/banner, 5–10tr/bộ branding. Đừng nhận job giá quá thấp sau 3 tháng – phá giá thị trường và không bền.</div>
+              <div class="lesson-links">
+                <a class="btn-link btn-yt" href="https://www.youtube.com/watch?v=8z6tDPnMZmM" target="_blank">▶ Hoàng Phúc Photo – Kiếm tiền tại nhà từ Photoshop</a>
+                <a class="btn-link btn-web" href="https://onepidesign.com/cach-kiem-tien-freelance-designer-hieu-qua/" target="_blank">🌐 ONEPI Design – 5 cách freelance hiệu quả 2026</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PORTFOLIO STEPS -->
+        <div style="margin: 20px 0 8px; font-weight: 700; font-size: 14px; color: #1a1a2e;">Lộ trình xây dựng portfolio từng bước:</div>
+        <div class="portfolio-steps">
+          <div class="ps"><div class="ps-num">1</div><div class="ps-text">5 post Social Media (GĐ3)</div></div>
+          <div class="ps"><div class="ps-num">2</div><div class="ps-text">1 Poster sự kiện (GĐ5)</div></div>
+          <div class="ps"><div class="ps-num">3</div><div class="ps-text">Bộ 5 ảnh sản phẩm (GĐ5)</div></div>
+          <div class="ps"><div class="ps-num">4</div><div class="ps-text">1 Compositing quảng cáo</div></div>
+          <div class="ps"><div class="ps-num">5</div><div class="ps-text">Đăng Behance + Instagram</div></div>
+          <div class="ps"><div class="ps-num">6</div><div class="ps-text">Nhận job đầu tiên!</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FINAL TIPS -->
+  <div class="section" style="padding-bottom: 60px;">
+    <div class="section-title">Lời khuyên cá nhân & Theo dõi tiến độ</div>
+    <div class="tip-box">
+      <h4>Từ chuyên gia 12 năm: Đây là những điều tôi ước mình biết từ đầu</h4>
+      <ul class="tip-list">
+        <li><strong>Không cần học hết Photoshop</strong> – bạn chỉ cần giỏi 20% tính năng được dùng 80% thời gian. Tập trung vào Layer, Mask, Adjustment, Retouch, Text.</li>
+        <li><strong>Mỗi tuần check-in</strong> – Cuối tuần nhìn lại: "Tuần này tôi làm được gì? Project nào tôi tự hào nhất?" Lưu vào 1 file ghi chú.</li>
+        <li><strong>Học từ ảnh bạn thích</strong> – Tìm trên Pinterest/Behance ảnh đẹp rồi tự hỏi "Làm thế nào để tạo ra cái này?" rồi tìm tutorial. Cách học thú vị nhất.</li>
+        <li><strong>Nhận job sớm – dù nhỏ</strong> – Khi có tiền thật từ thiết kế, động lực học sẽ tăng 10 lần. Nhận job 200k đầu tiên quan trọng hơn là chờ "đủ giỏi rồi mới nhận".</li>
+        <li><strong>Ứng dụng AI có chọn lọc</strong> – Neural Filters và Generative Fill giúp nhanh hơn, nhưng không thay thế được tư duy thiết kế của bạn. Học chắc nền tảng trước.</li>
+        <li><strong>Đừng so sánh với người khác học nhanh hơn</strong> – Tốc độ học khác nhau là bình thường. Điều quan trọng là bạn tiến bộ so với chính mình ngày hôm qua.</li>
+      </ul>
+    </div>
+
+    <div style="background: linear-gradient(135deg, #1a1a2e, #0f3460); border-radius: 16px; padding: 28px 24px; color: #fff; text-align: center;">
+      <div style="font-size: 28px; margin-bottom: 12px;">🚀</div>
+      <h3 style="font-size: 20px; font-weight: 800; margin-bottom: 10px;">Bắt đầu ngay hôm nay!</h3>
+      <p style="color: #bbb; font-size: 14px; max-width: 500px; margin: 0 auto 16px;">Mở Design AZ – Bài 1 trên YouTube, tạo file Photoshop đầu tiên, và làm bài tập Tuần 1. 1 tiếng hôm nay hơn 10 tiếng "sẽ học sau".</p>
+      <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+        <a href="https://www.youtube.com/watch?v=HuNwQNFr1DA" target="_blank" style="display: inline-block; background: #a78bfa; color: #1a1a2e; font-weight: 700; font-size: 13px; padding: 10px 20px; border-radius: 100px; text-decoration: none;">▶ Design AZ – Bài 1 ngay</a>
+        <a href="https://www.photopea.com" target="_blank" style="display: inline-block; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.3); color: #fff; font-weight: 600; font-size: 13px; padding: 10px 20px; border-radius: 100px; text-decoration: none;">Mở Photopea miễn phí</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <strong>Lộ trình học Photoshop từ 0 đến Pro – Kiếm thu nhập 2026</strong><br>
+  Được xây dựng bởi Chuyên gia Graphic Design · 12 năm kinh nghiệm thực chiến · Cập nhật tháng 4/2026<br>
+  <span style="color: #666; margin-top: 6px; display: block;">Nguồn tham khảo: Design AZ, DN Graphics, Hoàng Phúc Photo, Thùy Uyên Training, Blogdaytinhoc, ColorME, Vũ Xuân Cường</span>
+</div>
+
+</body>
+</html>
